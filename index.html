@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="シンプルで使いやすいTodoアプリケーション">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vibe Todo">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23667eea;stop-opacity:1' /><stop offset='100%' style='stop-color:%23764ba2;stop-opacity:1' /></linearGradient></defs><rect width='192' height='192' fill='url(%23grad)'/><circle cx='96' cy='50' r='20' fill='white'/><rect x='70' y='90' width='52' height='12' rx='6' fill='white'/><path d='M 85 130 L 100 145 L 130 105' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23667eea;stop-opacity:1' /><stop offset='100%' style='stop-color:%23764ba2;stop-opacity:1' /></linearGradient></defs><rect width='192' height='192' fill='url(%23grad)'/><circle cx='96' cy='50' r='20' fill='white'/><rect x='70' y='90' width='52' height='12' rx='6' fill='white'/><path d='M 85 130 L 100 145 L 130 105' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    
+    <title>Vibe Todo - シンプルなTodoアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- タイトル表示 -->
+        <header class="header">
+            <h1>My Todo List</h1>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <!-- 入力フォーム -->
+            <div class="input-section">
+                <form id="todoForm" class="todo-form">
+                    <input
+                        type="text"
+                        id="todoInput"
+                        class="todo-input"
+                        placeholder="新しいタスクを入力..."
+                        required
+                        autocomplete="off"
+                    >
+                    <!-- 追加ボタン -->
+                    <button type="submit" class="add-btn">追加</button>
+                </form>
+            </div>
+
+            <!-- Todoリスト表示エリア -->
+            <section class="todo-list-section">
+                <h2>タスク一覧</h2>
+                <ul id="todoList" class="todo-list">
+                    <!-- Todoアイテムはここに動的に追加されます -->
+                </ul>
+                <div id="emptyMessage" class="empty-message">
+                    タスクがありません。新しいタスクを追加してください。
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Service Worker登録 -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Workerの登録成功:', registration);
+                    })
+                    .catch((error) => {
+                        console.error('Service Workerの登録に失敗しました:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
